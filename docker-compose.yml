@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Golang CLI / Matcher service
+  matcher:
+    build:
+      context: .
+      dockerfile: Dockerfile.go
+    container_name: outpatient-matcher
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+      - matcher-logs:/app/logs
+    environment:
+      - GIN_MODE=release
+    networks:
+      - outpatient-network
+
+  # Node.js Web Dashboard
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: outpatient-web
+    ports:
+      - "3001:3001"
+    volumes:
+      - web-logs:/app/logs
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - EXTERNAL_MATCHER_URL=http://matcher:8080
+    depends_on:
+      - matcher
+    networks:
+      - outpatient-network
+
+networks:
+  outpatient-network:
+    driver: bridge
+
+volumes:
+  matcher-logs:
+  web-logs:

@@ -1,0 +1,40 @@
+# Outpatient Matching Scheduler Configuration
+# This file is the source of truth for all configuration
+
+# Database configuration
+database:
+  path: "./data/clinic.db"
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime: 300  # seconds
+
+# Server configuration (for web dashboard)
+server:
+  host: "0.0.0.0"
+  port: 3001
+  read_timeout: 30
+  write_timeout: 30
+
+# Matcher/CLI configuration
+matcher:
+  log_level: "info"  # debug, info, warn, error
+  log_file: "./logs/matcher.log"
+
+# Fairness algorithm settings
+fairness:
+  min_wait_time_minutes: 0
+  max_wait_time_minutes: 120
+  default_capacity_per_hour: 10
+
+# WebSocket settings
+websocket:
+  ping_interval: 30  # seconds
+  pong_timeout: 10   # seconds
+
+# Logging
+logging:
+  level: "info"  # debug, info, warn, error
+  format: "json"  # json, text
+  rotation:
+    max_size: 20  # MB
+    max_files: 14  # days

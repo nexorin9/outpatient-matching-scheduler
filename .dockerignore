@@ -1,0 +1,51 @@
+# Git
+.git
+.gitignore
+
+# Build artifacts
+matcher
+*.exe
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Temp files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Test coverage
+coverage/
+
+# Documentation source
+*.md
+!README.md
+
+# Round/project metadata
+task.json
+progress.txt
+score.json
+discoveries.md
+memory/
+skills/
+CLAUDE.md
+
+# Node (will be rebuilt in container)
+web/node_modules/
+
+# Go (will be rebuilt in container)
+vendor/
